@@ -1,33 +1,24 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%
-    // JAVA LOGIC -------------------------
     String user = request.getParameter("username");
-
-    // Store in Session
     if (user != null && !user.trim().isEmpty()) {
         session.setAttribute("sessionName", user);
     }
-
-    // Retrieve from Session
     String name = (String) session.getAttribute("sessionName");
-
-    // Security Check
     if (name == null) {
         response.sendRedirect("login.html");
         return;
     }
-    // ------------------------------------
 %>
 <!DOCTYPE html>
 <html>
 <head>
     <title>Welcome</title>
     <style>
-        /* Reuse the same colorful theme for consistency */
         body {
             margin: 0; height: 100vh;
             display: flex; justify-content: center; align-items: center;
-            background: linear-gradient(135deg, #2af598 0%, #009efd 100%); /* Green-Blue Gradient */
+            background: linear-gradient(135deg, #2af598 0%, #009efd 100%);
             font-family: 'Segoe UI', sans-serif;
         }
         .dashboard-card {
